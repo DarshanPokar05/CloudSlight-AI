@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-03T06:13:15.023149+00:00",
+    "version": "1.0.0",
+    "pipeline": "CloudSight AI Analytics Engine",
+    "resources_analyzed": {
+      "ec2": 14,
+      "s3": 11,
+      "ebs": 9,
+      "rds": 7
+    },
+    "total_resources": 41,
+    "total_recommendations": 4,
+    "processing_time_seconds": 6.09
+  },
+  "dashboard": {
+    "monthlySpend": 7115.24,
+    "potentialSavings": 140.73,
+    "savingsPercentage": 1.98,
+    "finOpsScore": 90,
+    "forecastedSpend": 23996.79
+  },
+  "recommendations": [
+    {
+      "id": "EC2-RI-003",
+      "resourceId": "i-0a1b2c3d4e5f60018",
+      "resourceType": "EC2",
+      "title": "Purchase Savings Plan for cache-redis-01",
+      "reason": "Instance runs 720 hours/month, indicating a stable workload suitable for Reserved Instance or Savings Plan pricing.",
+      "risk": "LOW",
+      "confidence": 0.98,
+      "monthlySavings": 54.72,
+      "annualSavings": 656.64,
+      "implementationSteps": [
+        "Review workload stability over past 6 months.",
+        "Select 1-year or 3-year commitment term.",
+        "Purchase Compute Savings Plan via AWS Console.",
+        "Monitor coverage in Cost Explorer."
+      ],
+      "executiveExplanation": "This workload runs consistently (720 hours/month) and qualifies for Reserved Instance or Savings Plan pricing. Committing to a 1-year plan could reduce annual spend by $656.64 (30% savings).",
+      "category": "STRATEGIC",
+      "ruleId": "EC2-002"
+    },
+    {
+      "id": "EC2-RI-001",
+      "resourceId": "i-0a1b2c3d4e5f60001",
+      "resourceType": "EC2",
+      "title": "Purchase Savings Plan for web-prod-01",
+      "reason": "Instance runs 720 hours/month, indicating a stable workload suitable for Reserved Instance or Savings Plan pricing.",
+      "risk": "LOW",
+      "confidence": 0.98,
+      "monthlySavings": 42.62,
+      "annualSavings": 511.44,
+      "implementationSteps": [
+        "Review workload stability over past 6 months.",
+        "Select 1-year or 3-year commitment term.",
+        "Purchase Compute Savings Plan via AWS Console.",
+        "Monitor coverage in Cost Explorer."
+      ],
+      "executiveExplanation": "This workload runs consistently (720 hours/month) and qualifies for Reserved Instance or Savings Plan pricing. Committing to a 1-year plan could reduce annual spend by $511.44 (30% savings).",
+      "category": "STRATEGIC",
+      "ruleId": "EC2-002"
+    },
+    {
+      "id": "EC2-RI-002",
+      "resourceId": "i-0a1b2c3d4e5f60002",
+      "resourceType": "EC2",
+      "title": "Purchase Savings Plan for web-prod-02",
+      "reason": "Instance runs 720 hours/month, indicating a stable workload suitable for Reserved Instance or Savings Plan pricing.",
+      "risk": "LOW",
+      "confidence": 0.98,
+      "monthlySavings": 42.62,
+      "annualSavings": 511.44,
+      "implementationSteps": [
+        "Review workload stability over past 6 months.",
+        "Select 1-year or 3-year commitment term.",
+        "Purchase Compute Savings Plan via AWS Console.",
+        "Monitor coverage in Cost Explorer."
+      ],
+      "executiveExplanation": "This workload runs consistently (720 hours/month) and qualifies for Reserved Instance or Savings Plan pricing. Committing to a 1-year plan could reduce annual spend by $511.44 (30% savings).",
+      "category": "STRATEGIC",
+      "ruleId": "EC2-002"
+    },
+    {
+      "id": "S3-DA-001",
+      "resourceId": "compliance-records-2019",
+      "resourceType": "S3",
+      "title": "Move compliance-records-2019 to Deep Archive",
+      "reason": "Bucket has not been accessed for 540 days (18 months). Data is extremely cold and suitable for Deep Archive storage.",
+      "risk": "LOW",
+      "confidence": 0.99,
+      "monthlySavings": 0.77,
+      "annualSavings": 9.24,
+      "implementationSteps": [
+        "Review data retention and compliance requirements.",
+        "Create S3 Lifecycle policy for Deep Archive transition.",
+        "Validate retrieval time expectations (12+ hours).",
+        "Apply lifecycle rule to bucket.",
+        "Monitor transition progress in S3 console."
+      ],
+      "executiveExplanation": "Data in compliance-records-2019 (2.4 TB) has been inactive for 540 days and should be transitioned to Deep Archive storage, achieving 70–90% cost reduction ($9.24/year). This also reduces estimated carbon footprint by 86.4 kg CO₂/year.",
+      "category": "STRATEGIC",
+      "ruleId": "S3-003"
+    }
+  ],
+  "savings": {
+    "totalMonthlySavings": 140.73,
+    "totalAnnualSavings": 1688.76,
+    "roiPercentage": 84.44,
+    "savingsPercentage": 1.98,
+    "totalCurrentMonthlyCost": 7115.24,
+    "recommendationsCount": 4,
+    "byCategory": {
+      "STRATEGIC": 4
+    },
+    "byRisk": {
+      "LOW": 4
+    },
+    "byService": {
+      "EC2": 3,
+      "S3": 1
+    }
+  },
+  "score": {
+    "score": 90,
+    "category": "Excellent",
+    "breakdown": {
+      "compute": 100,
+      "storage": 100,
+      "reservedCapacity": 80
+    },
+    "penalties": [
+      {
+        "condition": "No Savings Plans",
+        "points": -20,
+        "details": "7 instance(s) running 700+ hrs without commitments"
+      }
+    ],
+    "rewards": [
+      {
+        "condition": "Efficient Utilization",
+        "points": 10,
+        "details": "11/14 instances well-utilized"
+      }
+    ],
+    "recommendations": [
+      "Purchase Savings Plans for 7 long-running instance(s)."
+    ]
+  },
+  "forecast": {
+    "model": "Prophet",
+    "nextMonth": 23996.79,
+    "threeMonthForecast": [
+      23996.79,
+      32216.08,
+      31229.46
+    ],
+    "growthRate": 34.81,
+    "confidenceInterval": {
+      "lower": 23996.79,
+      "upper": 23996.79
+    },
+    "seasonalityDetected": true,
+    "executiveSummary": "Cloud spending is projected to reach $23,997 next month, reflecting significant growth of 34.8%. The three-month forecast averages $29,147/month (range: $23,997–$23,997). Seasonal patterns have been detected in historical spending, suggesting cyclical cost variations that should be factored into budgeting. The overall trend is upward, indicating growing infrastructure needs. Consider proactive optimization to manage cost trajectory.",
+    "trendDirection": "increasing",
+    "historicalDataPoints": 12
+  }
+}
